@@ -1,73 +1,70 @@
-Required Notice: Copyright (c) 2026 ThatRetiredDude (https://github.com/ThatRetiredDude)
+# TokenStation5 Personal Individual License
 
-This license covers everything in this repository that LICENSING.md or a file's
-own header does not place under another license; today that is the ps5/ and
-payloads/ folders and the built PS5 title, which are GPL-3.0-or-later.
-LICENSING.md says what applies where, and anything it doesn't name is under
-this license.
+Copyright (c) 2026 ThatRetiredDude (<https://github.com/ThatRetiredDude>). All rights reserved.
+Patent pending.
 
-# PolyForm Small Business License 1.0.0
+> **Summary (Not a Substitute for the Full Terms Below):**
+> TokenStation5 is proprietary software (**All Rights Reserved; Patent Pending**), except for the PS5 console title folders (`ps5/` and `payloads/`) and the built PS5 title, which are governed by `GPL-3.0-or-later` as set forth in `LICENSING.md`. For all software governed by this Agreement, only a natural human individual acting strictly in a private capacity on personally owned home hardware may run official releases for private personal use. **All corporations, businesses, nonprofits (including 501(c)(3) and 501(c)(6) entities), foundations, trade associations, academic/research institutions, and government agencies are strictly excluded** unless they hold prior physical-paper, wet-ink, in-person notarized authorization from the Licensor. Redistribution, public forks, reverse engineering, and broad patent licenses are prohibited.
 
-<https://polyformproject.org/licenses/small-business/1.0.0>
+---
 
-## Acceptance
+## 1. Definitions
 
-In order to get any license under these terms, you must agree to them as both strict obligations and conditions to all your licenses.
+- **"Licensor"** means `ThatRetiredDude` (<https://github.com/ThatRetiredDude>).
+- **"Software"** means **TokenStation5**, **TokenStation for Linux**, and the **ts5** inference engine, including all source code, compute shaders, kernels, hardware dispatch logic, system scripts, terminal and web interfaces, binaries, packages, and documentation authored by Licensor in this repository, excluding: (a) `ps5/`, `payloads/`, and the built PS5 console title, which are governed by `GPL-3.0-or-later` as specified in `LICENSING.md`, and (b) separate third-party components identified in `LICENSING.md` and `NOTICE.md`.
+- **"Eligible Individual"** means a single natural human person acting solely in their own private, personal, non-professional capacity, and **not** acting on behalf of, in the course of employment or contract with, funded by, or for the direct or indirect benefit of any Excluded Entity.
+- **"Excluded Entity"** means **any organization, institution, or legal entity of any kind whatsoever**, regardless of whether it generates revenue, charges fees, or holds tax-exempt or charitable status, including without limitation:
+  1. any corporation, limited liability company, partnership, sole proprietorship, joint venture, startup, or commercial enterprise;
+  2. any **nonprofit or not-for-profit organization, charity, foundation, consortium, or trade association** (including, without limitation, U.S. Internal Revenue Code Section 501(c)(3), 501(c)(4), and 501(c)(6) organizations and all foreign equivalents, open-source foundations, standards bodies, and nonprofit AI or technology research organizations);
+  3. any **university, college, school, educational institution, or academic, public, or sponsored research laboratory or institute** (regardless of funding source); and
+  4. any **local, state, federal, national, foreign, supranational, military, defense, intelligence, law-enforcement, or public-sector government agency, department, or institution**.
 
-## Copyright License
+## 2. Reservation of Rights
 
-The licensor grants you a copyright license for the software to do everything you might do with the software that would otherwise infringe the licensor's copyright in it for any permitted purpose.  However, you may only distribute the software according to [Distribution License](#distribution-license) and make changes or new works based on the software according to [Changes and New Works License](#changes-and-new-works-license).
+The Software is licensed, not sold, and only to Eligible Individuals strictly in accordance with this Agreement. Except for the narrow, revocable, personal grant in Section 3 (and the narrow `GPL-3.0-or-later` scope for the built PS5 console title described in `LICENSING.md`), **all rights, title, and interest in and to the Software — including all copyrights, pending and future patents, trade secrets, trademarks, and brand assets — are strictly reserved by Licensor ("All Rights Reserved").**
 
-## Distribution License
+## 3. Narrow Personal Individual Grant
 
-The licensor grants you an additional copyright license to distribute copies of the software.  Your license to distribute covers distributing the software with changes and new works permitted by [Changes and New Works License](#changes-and-new-works-license).
+Subject to strict and continuous compliance with every condition of this Agreement, Licensor grants an **Eligible Individual** a limited, non-exclusive, non-transferable, non-sublicensable, revocable copyright permission solely to execute official releases of the Software provided directly by Licensor on computing hardware personally owned and physically controlled by that Eligible Individual within their private residence, solely for private, personal, unpaid, non-business use.
 
-## Notices
+## 4. Strict Exclusions and Prohibited Uses
 
-You must ensure that anyone who gets a copy of any part of the software from you also gets a copy of these terms or the URL for them above, as well as copies of any plain-text lines beginning with `Required Notice:` that the licensor provided with the software.  For example:
+Without prior written authorization executed strictly in accordance with Section 6, **you may NOT**:
 
-> Required Notice: Copyright Yoyodyne, Inc. (http://example.com)
+1. **Organizational, Nonprofit, Academic, or Commercial Use:** Use, evaluate, test, benchmark, deploy, or run the Software as, on behalf of, within, funded by, or for the benefit of any **Excluded Entity** (including any corporation, business, 501(c)(3) or 501(c)(6) nonprofit, foundation, trade association, university or research lab, or government agency), or for any revenue-generating, consulting, or professional purpose.
+2. **Redistribution or Sublicensing:** Distribute, publish, mirror, upload, sublicense, sell, rent, lease, lend, or otherwise make available any copy or portion of the Software (in source, object, binary, or package form) to any third party.
+3. **Forks or Derivative Works:** Create, publish, distribute, or upstream any fork, derivative work, port, or modified version of the Software, or incorporate any portion of the Software into any other repository, open-source project, foundation project, runtime, driver, or product.
+4. **Hosted or Shared Services:** Offer or expose the Software as a hosted service, API endpoint, cloud instance, multi-tenant system, or shared inference server accessible outside your private personal household.
+5. **Reverse Engineering or Extraction:** Reverse engineer, decompile, disassemble, decrypt, or extract machine code, GPU shader/ISA binaries, hardware command streams, or proprietary algorithms from binary or package distributions of the Software, or use the Software to design, train, validate, or benchmark a competing inference engine, driver, or product, except to the minimum extent an applicable statute expressly prohibits waiving such right despite this limitation.
+6. **Removal of Notices:** Remove, alter, or obscure any copyright, patent-pending, trademark, or attribution notice in the Software.
 
-## Changes and New Works License
+## 5. Patent Pending; No Patent License
 
-The licensor grants you an additional copyright license to make changes and new works based on the software for any permitted purpose.
+1. **Patent Pending:** Systems, methods, and architectures implemented in TokenStation5 and the `ts5` engine are **patent pending**.
+2. **No Patent Grant:** Nothing in this Agreement grants — expressly, by implication, by estoppel, or by exhaustion — any license or immunity under any patent or patent application of Licensor to make, have made, sell, offer for sale, import, distribute, modify, or practice any patented invention in any third-party software, fork, derivative work, runtime, or product, or by any Excluded Entity. Any narrow permission to execute an unmodified official release of the Software by an Eligible Individual under Section 3 applies solely during full compliance with this Agreement and confers zero standalone patent rights.
+3. **Defensive Termination:** Any permission granted under this Agreement terminates immediately if you (or any entity affiliated with you) file, assert, fund, or threaten any patent infringement claim or patent validity challenge relating to the Software or against Licensor.
 
-## Patent License
+## 6. Commercial and Organizational Authorization Requirement
 
-The licensor grants you a patent license for the software that covers patent claims the licensor can license, or becomes able to license, that you would infringe by using the software.
+**No commercial use and no use by any Excluded Entity (including any nonprofit, foundation, university, or government institution) is authorized under this Agreement.**
 
-## Fair Use
+Any commercial license or organizational authorization requires a separate prior written agreement from Licensor (`ThatRetiredDude`) that is valid **only** if executed in the form of a **physical paper document** bearing **both**:
 
-You may have "fair use" rights for the software under the law. These terms do not limit them.
+1. Licensor's **handwritten wet-ink signature**, and
+2. **physical, in-person, non-digital notarization** (bearing a physical notary stamp or embossed seal and the notary's handwritten wet-ink signature).
 
-## Small Business
+**No electronic signature, digital certificate, clickwrap agreement, remote online notarization (RON), e-notarization, email, chat message, repository settings change, or other digital record constitutes valid authorization or a valid amendment or waiver of this Agreement.**
 
-Use of the software for the benefit of your company is use for a permitted purpose if your company has fewer than 100 total individuals working as employees and independent contractors, and less than 1,000,000 USD (2019) total revenue in the prior tax year.  Adjust this revenue threshold for inflation according to the United States Bureau of Labor Statistics' consumer price index for all urban consumers, U.S. city average, for all items, not seasonally adjusted, with 1982–1984=100 reference base.
+## 7. Immediate Termination (No Cure Grace Period)
 
-## No Other Rights
+Every limitation in this Agreement is both a contractual covenant and an express condition on the scope of Section 3. If you breach any term of this Agreement or use the Software outside the scope of Section 3, **all permissions under this Agreement terminate immediately and automatically without notice and without any cure or grace period**, and any unauthorized use constitutes immediate copyright and/or patent infringement.
 
-These terms do not allow you to sublicense or transfer any of your licenses to anyone else, or prevent the licensor from granting licenses to anyone else.  These terms do not imply any other licenses.
+## 8. Brand Assets
 
-## Patent Defense
+The **TokenStation5** and **TokenStation** names, logos, icons, emblems, and visual assets (including `ps5/sce_sys/icon0.png`) are **All Rights Reserved** (`ThatRetiredDude`) and may not be used in connection with any third-party software, service, fork, or organization.
 
-If you make any written claim that the software infringes or contributes to infringement of any patent, your patent license for the software granted under these terms ends immediately. If your company makes such a claim, your patent license ends immediately for work on behalf of your company.
+## 9. Disclaimer of Warranty and Limitation of Liability
 
-## Violations
+**TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE SOFTWARE IS PROVIDED "AS IS" AND "AS AVAILABLE," WITHOUT WARRANTY OR CONDITION OF ANY KIND, EXPRESS, IMPLIED, OR STATUTORY, INCLUDING WITHOUT LIMITATION ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, QUIET ENJOYMENT, OR NON-INFRINGEMENT.**
 
-The first time you are notified in writing that you have violated any of these terms, or done anything with the software not covered by your licenses, your licenses can nonetheless continue if you come into full compliance with these terms, and take practical steps to correct past violations, within 32 days of receiving notice.  Otherwise, all your licenses end immediately.
-
-## No Liability
-
-***As far as the law allows, the software comes as is, without any warranty or condition, and the licensor will not be liable to you for any damages arising out of these terms or the use or nature of the software, under any kind of legal claim.***
-
-## Definitions
-
-The **licensor** is the individual or entity offering these terms, and the **software** is the software the licensor makes available under these terms.
-
-**You** refers to the individual or entity agreeing to these terms.
-
-**Your company** is any legal entity, sole proprietorship, or other kind of organization that you work for, plus all organizations that have control over, are under the control of, or are under common control with that organization.  **Control** means ownership of substantially all the assets of an entity, or the power to direct its management and policies by vote, contract, or otherwise.  Control can be direct or indirect.
-
-**Your licenses** are all the licenses granted to you for the software under these terms.
-
-**Use** means anything you do with the software requiring one of your licenses.
+**TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL LICENSOR BE LIABLE FOR ANY CLAIM, DAMAGES (WHETHER DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, PUNITIVE, OR CONSEQUENTIAL), LOSS OF DATA, HARDWARE DAMAGE, OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, STRICT LIABILITY, OR OTHERWISE, ARISING FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.**

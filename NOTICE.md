@@ -8,10 +8,12 @@ This list aims to be complete, but if it misses something, that doesn't
 change its terms: any third-party code, data, font or model in this repo or
 in a build keeps its own license and notices, as found in its files or its
 upstream project, whether or not it is named here. Everything else is the
-project's own work, copyright ThatRetiredDude, under the license LICENSING.md
-gives its folder (PolyForm Small Business 1.0.0 by default). Full texts of
-licenses that ask for one and are not printed below are in
-[`licenses/`](licenses), which every build of the title carries too.
+project's own work, copyright `ThatRetiredDude` — **All rights reserved;
+patent pending** — under the license [LICENSING.md](LICENSING.md) gives its
+folder ([TokenStation5 Personal Individual License](LICENSE.md) by default,
+and [GPL-3.0-or-later](ps5/LICENSE) for `ps5/`, `payloads/`, and the built PS5
+title). Full texts of licenses that ask for one and are not printed below are
+in [`licenses/`](licenses), which every build of the title carries too.
 
 ## In the source
 
