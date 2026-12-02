@@ -233,7 +233,7 @@ private:
                 float mx = -INFINITY;
                 for (int p = lo; p <= pos; p++) {
                     double s = 0;
-                    for (int d = 0; d < HD; d++) s += (double)qt[hh * HD + d] * kl[(size_t)p * KV + kh * HD + d];
+                    for (int d = 0; d < HD; d++) s += (double)qt[(size_t)hh * HD + d] * kl[(size_t)p * KV + (size_t)kh * HD + d];
                     sc[p] = (float)s * scale;
                     mx = std::max(mx, sc[p]);
                 }
@@ -241,8 +241,8 @@ private:
                 for (int p = lo; p <= pos; p++) sum += sc[p] = std::exp(sc[p] - mx);
                 for (int d = 0; d < HD; d++) {
                     double acc = 0;
-                    for (int p = lo; p <= pos; p++) acc += sc[p] * vl[(size_t)p * KV + kh * HD + d];
-                    at[hh * HD + d] = (float)(acc / sum);
+                    for (int p = lo; p <= pos; p++) acc += (double)sc[p] * vl[(size_t)p * KV + (size_t)kh * HD + d];
+                    at[(size_t)hh * HD + d] = (float)(acc / sum);
                 }
             }
         }

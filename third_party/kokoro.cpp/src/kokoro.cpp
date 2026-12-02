@@ -2890,7 +2890,7 @@ extern "C" struct kokoro_context* kokoro_init_from_file(const char* path_model, 
             ggml_tensor* src = it->second;
             perm_bufs[i] = core_convt::permute_convt1d_weight(src);
             c->ups_w_perm[i] =
-                ggml_new_tensor_2d(c->ctx_perm, GGML_TYPE_F32, (int)src->ne[2], (int)src->ne[0] * (int)src->ne[1]);
+                ggml_new_tensor_2d(c->ctx_perm, GGML_TYPE_F32, src->ne[2], src->ne[0] * src->ne[1]);
         }
         c->buf_perm = ggml_backend_alloc_ctx_tensors(c->ctx_perm, c->backend);
         for (int i = 0; i < 2; i++) {
