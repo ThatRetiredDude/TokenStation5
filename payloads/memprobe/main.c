@@ -76,10 +76,10 @@ static void processes(void) {
     say("\n## processes (resident / virtual MiB)\n");
     say("%6s %6s %10s %9s %10s  %s\n", "pid", "ppid", "title", "rss", "vsz", "command");
     double total = 0;
-    for (char *p = buf; p < buf + len;) {
-        struct kinfo_proc *ki = (struct kinfo_proc *)p;
-        if (ki->ki_structsize <= 0) break;
-        p += ki->ki_structsize;
+    for (size_t off = 0; off < len && len - off >= sizeof(struct kinfo_proc);) {
+        struct kinfo_proc *ki = (struct kinfo_proc *)(buf + off);
+        if (ki->ki_structsize <= 0 || (size_t)ki->ki_structsize > len - off) break;
+        off += (size_t)ki->ki_structsize;
         app_info_t app;
         if (sceKernelGetAppInfo(ki->ki_pid, &app)) memset(&app, 0, sizeof(app));
         app.title_id[9] = 0;

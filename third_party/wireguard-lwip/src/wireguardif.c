@@ -773,7 +773,7 @@ err_t wireguardif_add_peer(struct netif *netif, struct wireguardif_peer *p, u8_t
 	}
 
 	uint32_t t2 = wireguard_sys_now();
-	printf("Adding peer took %ldms\r\n", (t2-t1));
+	printf("Adding peer took %lums\r\n", (unsigned long)(t2-t1));
 
 	if (peer_index) {
 		if (peer) {
@@ -919,7 +919,7 @@ err_t wireguardif_init(struct netif *netif) {
 						uint32_t t1 = wireguard_sys_now();
 						if (wireguard_device_init(device, private_key)) {
 							uint32_t t2 = wireguard_sys_now();
-							printf("Device init took %ldms\r\n", (t2-t1));
+							printf("Device init took %lums\r\n", (unsigned long)(t2-t1));
 
 #if LWIP_CHECKSUM_CTRL_PER_NETIF
 							NETIF_SET_CHECKSUM_CTRL(netif, NETIF_CHECKSUM_ENABLE_ALL);

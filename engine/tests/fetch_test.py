@@ -62,9 +62,10 @@ class Files(http.server.BaseHTTPRequestHandler):
             self.end_headers()
             self.log(f"-> {to}")
             return
-        name = os.path.normpath(path.lstrip("/"))
-        full = os.path.join(self.root, name)
-        if name.startswith("..") or not os.path.isfile(full):
+        root = os.path.realpath(self.root)
+        prefix = root if root.endswith(os.sep) else root + os.sep
+        full = os.path.realpath(os.path.join(root, path.lstrip("/")))
+        if not full.startswith(prefix) or not os.path.isfile(full):
             self.send_response(404)
             self.send_header("Content-Length", "0")
             self.end_headers()
@@ -154,6 +155,7 @@ def serve(args):
     srv.tls = bool(args.cert)
     if args.cert:
         ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        ctx.minimum_version = ssl.TLSVersion.TLSv1_2
         ctx.load_cert_chain(args.cert, args.key)
         srv.socket = ctx.wrap_socket(srv.socket, server_side=True)
     faults = [f"{k} {v}" for k, v in (("drop after", args.drop_after), ("rate", args.rate),
