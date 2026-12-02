@@ -69,17 +69,19 @@ The workflow writes these fields; they already match this repo:
 The catalog's submission check compares the record's `license` with the
 license GitHub detects for the repository. GitHub reports this repo as
 **`NOASSERTION`** — it can't map it to a single SPDX id — because the root is
-[PolyForm Small Business](../LICENSE.md) and only the `ps5/` title and the
-built artifact are GPL-3.0-or-later (see [LICENSING.md](../LICENSING.md)).
+the proprietary [TokenStation5 Personal Individual License](../LICENSE.md) and
+only the `ps5/` title and the built artifact are GPL-3.0-or-later (see
+[LICENSING.md](../LICENSING.md)).
 
 For exactly this case the catalog validator
 ([`catalog/verify.py`](https://github.com/darkxex/ps5-homebrew-catalog/blob/main/catalog/verify.py))
 accepts the sentinel value **`"Unlicensed"`** with no error and no warning when
 GitHub's detection is `NOASSERTION`. So the generated record uses
 `"license": "Unlicensed"`, the submission passes cleanly with no manual gate,
-and the repository's actual licensing is left exactly as-is (PolyForm at the
-root, GPL-3.0-or-later for the title). `"Unlicensed"` here means only "GitHub
-could not detect an SPDX license," not that the software is unlicensed.
+and the repository's actual licensing is left exactly as-is (TokenStation5
+Personal Individual License at the root, GPL-3.0-or-later for the title).
+`"Unlicensed"` here means only "GitHub could not detect an SPDX license," not
+that the software is unlicensed.
 
 If you ever give the repo a root license GitHub can map to one SPDX id, switch
 the record's `license` to that id to match — until then, `"Unlicensed"` is the

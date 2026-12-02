@@ -13,7 +13,7 @@ A private AI assistant that runs on your own hardware: a jailbroken PS5, a PS5 r
 
 [![Downloads](https://img.shields.io/github/downloads/ThatRetiredDude/TokenStation5/total?style=for-the-badge&logo=github&label=downloads&color=2ea44f)](https://github.com/ThatRetiredDude/TokenStation5/releases)
 [![Stars](https://img.shields.io/github/stars/ThatRetiredDude/TokenStation5?style=for-the-badge&logo=github&color=gold)](https://github.com/ThatRetiredDude/TokenStation5/stargazers)
-[![License](https://img.shields.io/badge/license-PolyForm_SB_%2F_GPL--3.0-yellow?style=for-the-badge)](LICENSING.md)
+[![License](https://img.shields.io/badge/license-Personal_Individual_%2F_GPL--3.0-yellow?style=for-the-badge)](LICENSING.md)
 [![Wiki](https://img.shields.io/badge/docs-wiki-8A2BE2?style=for-the-badge&logo=gitbook&logoColor=white)](https://github.com/ThatRetiredDude/TokenStation5/wiki)
 
 ![Debian](https://img.shields.io/badge/Debian_12%2F13-A81D33?style=flat-square&logo=debian&logoColor=white)
@@ -51,7 +51,7 @@ A private AI assistant that runs on your own hardware: a jailbroken PS5, a PS5 r
 | **Memory for models** | About 12 to 13 GiB on a PS5, so 14B models fit | 11.4 GiB, up to 12B models |
 | **Ways to use it** | TV dashboard, desktop app, terminal app over SSH, browser terminal, phone chat page, API | TV dashboard, voice, API |
 | **Extras** | Users, phone controls, notifications, tools (web, browser, terminal sandbox, files, GitHub, MCP), fan and clock control | Runs on the console itself, no Linux needed |
-| **License** | PolyForm Small Business | GPL-3.0-or-later |
+| **License** | [Personal Individual License](LICENSE.md) (All Rights Reserved; Patent Pending) | [GPL-3.0-or-later](ps5/LICENSE) |
 
 Both are built from the same code around **ts5**, our own inference engine, written from scratch for the PS5's GPU.
 
@@ -207,9 +207,9 @@ downloads new ones (checked against their hash, resumed if stopped), searches
 Hugging Face, and runs a speed test or a correctness check with one button;
 **Chat**, **Settings** and **Logs** do what they say.
 
-### 🔓 Free for personal use
+### 🔓 Private personal home use
 
-Free for individuals and small businesses. See [Licensing](#licensing).
+Official releases are licensed to natural human individuals for private personal use on their own home hardware; organizations, nonprofits, academic labs, and commercial use are excluded without prior notarized physical-paper authorization. See [Licensing](#licensing).
 
 ---
 
@@ -456,16 +456,12 @@ can't be reversed.
 
 ## Licensing
 
-- **Everything in this repository, unless [LICENSING.md](LICENSING.md) says
-  otherwise, including the Linux edition:** [PolyForm Small Business 1.0.0](LICENSE.md).
-  Free for individuals and for companies under 100 people and about $1M in
-  revenue; larger companies need a commercial license.
-- **`ps5/`, `payloads/` and the built PS5 title:**
-  [GPL-3.0-or-later](ps5/LICENSE), because the title links PS5_Vulkan's
-  GPL-3.0 code. The Linux binary links nothing GPL.
+**All rights reserved. Patent pending.**
 
-[LICENSING.md](LICENSING.md) has the full map, and [NOTICE.md](NOTICE.md) lists
-the third-party code.
+- **Everything in this repository unless [LICENSING.md](LICENSING.md) says otherwise, including TokenStation for Linux and the standalone `ts5` engine:** governed by the [TokenStation5 Personal Individual License](LICENSE.md). Official releases are licensed solely to **natural human individuals** for private personal use on their own home hardware. **No commercial use and no use by any organization — including corporations, nonprofits (501(c)(3) / 501(c)(6)), foundations, trade associations, academic/research institutions, or government agencies — is authorized.** Redistribution, public forks, and standalone patent licenses are prohibited. Any commercial or organizational authorization must be obtained in advance from `ThatRetiredDude` strictly on **physical paper** bearing a **handwritten wet-ink signature** and **physical, in-person, non-digital notarization**.
+- **`ps5/`, `payloads/`, and the built PS5 title:** [GPL-3.0-or-later](ps5/LICENSE), because the console title links `PS5_Vulkan`'s GPL-3.0 code. The Linux binary links nothing GPL.
+
+See [LICENSE.md](LICENSE.md) and [LICENSING.md](LICENSING.md) for full terms, and [NOTICE.md](NOTICE.md) for third-party notices.
 
 TokenStation5 is an independent project, not affiliated with or endorsed by
 Sony Interactive Entertainment, Tailscale Inc. or any model maker.
