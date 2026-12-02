@@ -294,9 +294,8 @@ void draw_resting(ui::Canvas &c, const ui::Font &f, const std::string &line, dou
 
 // A command file split into words: whitespace separates them, double quotes
 // group them, and lines starting with # are comments.
-std::vector<std::string> read_words(const char *path) {
+std::vector<std::string> read_words_file(FILE *f) {
     std::vector<std::string> out;
-    FILE *f = fopen(path, "r");
     if (!f) return out;
     char line[4096];
     while (fgets(line, sizeof line, f)) {
@@ -324,6 +323,10 @@ std::vector<std::string> read_words(const char *path) {
     return out;
 }
 
+std::vector<std::string> read_words(const char *path) {
+    return read_words_file(fopen(path, "r"));
+}
+
 // A file's words, taking the file: a command must not run twice.
 std::vector<std::string> take_words(const char *path) {
     std::vector<std::string> w = read_words(path);
@@ -335,25 +338,34 @@ std::vector<std::string> take_words(const char *path) {
 // creates the file before its data arrives, so an empty one gets two seconds
 // before it counts as empty. False while it waits.
 bool take_written(const char *path, std::vector<std::string> &words) {
+    int fd = open(path, O_RDONLY);
+    if (fd < 0) return false;
     struct stat st;
-    if (stat(path, &st) != 0) return false;
-    if (st.st_size == 0 && time(nullptr) - st.st_mtime < 2) return false;
-    words = take_words(path);
+    if (fstat(fd, &st) != 0 || (st.st_size == 0 && time(nullptr) - st.st_mtime < 2)) {
+        close(fd);
+        return false;
+    }
+    FILE *f = fdopen(fd, "r");
+    if (!f) close(fd);
+    words = read_words_file(f);
+    unlink(path);
     return true;
 }
 
 // A file's text, taken once written as take_written's are, with trailing
 // whitespace off. False while it waits.
 bool take_text(const char *path, std::string &text) {
+    int fd = open(path, O_RDONLY);
+    if (fd < 0) return false;
     struct stat st;
-    if (stat(path, &st) != 0) return false;
-    if (st.st_size == 0 && time(nullptr) - st.st_mtime < 2) return false;
-    text.clear();
-    if (FILE *f = fopen(path, "rb")) {
-        char buf[4096];
-        for (size_t n; (n = fread(buf, 1, sizeof buf, f)) > 0;) text.append(buf, n);
-        fclose(f);
+    if (fstat(fd, &st) != 0 || (st.st_size == 0 && time(nullptr) - st.st_mtime < 2)) {
+        close(fd);
+        return false;
     }
+    text.clear();
+    char buf[4096];
+    for (ssize_t n; (n = read(fd, buf, sizeof buf)) > 0;) text.append(buf, (size_t)n);
+    close(fd);
     unlink(path);
     while (!text.empty() && strchr(" \t\r\n", text.back())) text.pop_back();
     return true;
