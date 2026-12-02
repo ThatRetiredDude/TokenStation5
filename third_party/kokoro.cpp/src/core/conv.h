@@ -280,7 +280,7 @@ static inline bool permute_convt1d_weights_batch(ggml_tensor** srcs, ggml_tensor
         const int IC = (int)srcs[i]->ne[2];
         const int K = (int)srcs[i]->ne[0];
         const int OC = (int)srcs[i]->ne[1];
-        *dsts[i] = ggml_new_tensor_2d(ctx, GGML_TYPE_F32, IC, K * OC);
+        *dsts[i] = ggml_new_tensor_2d(ctx, GGML_TYPE_F32, IC, (int64_t)K * OC);
     }
     ggml_backend_buffer_t buf = ggml_backend_alloc_ctx_tensors(ctx, backend);
     if (!buf) {

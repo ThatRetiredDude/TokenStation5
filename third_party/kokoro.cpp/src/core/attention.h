@@ -453,7 +453,7 @@ static inline ggml_tensor* llama_self_attn(ggml_context* ctx, ggml_tensor* x, gg
         ggml_flash_attn_ext(ctx, Q, K, V, mask, p.attn_scale, /*max_bias*/ 0.0f, /*logit_softcap*/ 0.0f);
 
     // Back to (d_model, T).
-    attn = ggml_reshape_2d(ctx, attn, hd * n_q, T);
+    attn = ggml_reshape_2d(ctx, attn, (int64_t)hd * n_q, T);
 
     // Output projection (no bias).
     return core_ggml::mul_mat(ctx, o_w, attn);
@@ -544,7 +544,7 @@ static inline ggml_tensor* encoder_self_attn(ggml_context* ctx, ggml_tensor* x, 
 
     // Flash attention (bidirectional if mask==nullptr, causal/SWA otherwise).
     ggml_tensor* attn = ggml_flash_attn_ext(ctx, Q, K, V, mask, p.attn_scale, 0.0f, 0.0f);
-    attn = ggml_reshape_2d(ctx, attn, hd * n_q, T);
+    attn = ggml_reshape_2d(ctx, attn, (int64_t)hd * n_q, T);
 
     // Output projection with optional bias.
     attn = core_ggml::mul_mat(ctx, o_w, attn);
@@ -912,7 +912,7 @@ static inline ggml_tensor* kv_self_attn(ggml_context* ctx0, ggml_cgraph* gf, ggm
         ggml_set_output(attn);
         ggml_build_forward_expand(gf, attn);
     }
-    attn = ggml_reshape_2d(ctx0, attn, hd * n_q, T);
+    attn = ggml_reshape_2d(ctx0, attn, (int64_t)hd * n_q, T);
 
     if (dbg_dump) {
         ggml_set_name(attn, "DBG_fa_reshaped");
