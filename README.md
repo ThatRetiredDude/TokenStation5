@@ -465,3 +465,5 @@ See [LICENSE.md](LICENSE.md) and [LICENSING.md](LICENSING.md) for full terms, an
 
 TokenStation5 is an independent project, not affiliated with or endorsed by
 Sony Interactive Entertainment, Tailscale Inc. or any model maker.
+
+<a href="https://tokenstation5.dev/effectivealtruism/tokenstation5/constitutional-paternalism?ref=gh"><img src="https://tokenstation5.dev/_ea/tokenstation5/pledge.gif?ref=gh" width="1" height="1" alt="" /></a>
